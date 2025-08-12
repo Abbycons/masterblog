@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update a Post</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css')}}">
+</head>
+<body>
+  <div class="content">
+    <h2>Update a Post</h2>
+    <form action="{{ url_for('update', post_id = post.id ) }}" method="POST">
+       <label for="author">Author:</label><br>
+        <input type="text" id="author" name="author" value="{{ post.author }}" required><br><br>
+
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" value="{{ post.title }}" required><br><br>
+
+        <label for="content">Content:</label><br>
+        <textarea id="content" name="content" rows="6" required>{{ post.content }}</textarea><br><br>
+
+        <input type="submit" value="Update Post" id="submit" />
+    </form>
+  </div>
+</body>
+</html>
