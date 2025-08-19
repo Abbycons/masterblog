@@ -68,5 +68,21 @@ def update(post_id):
 
     return render_template('update.html', post=post)
 
+@app.route('/like/<int:post_id>')
+def like(post_id):
+    posts = load_posts()
+
+    # Find the post with the given ID
+    post = next((p for p in posts if p['id'] == post_id), None)
+    if post is None:
+        return "Post not found", 404
+
+    # Increment likes
+    post['likes'] = post.get('likes', 0) + 1
+
+    save_posts(posts)
+    return redirect(url_for('index'))
+
+
 if __name__ == '__main__':
     app.run(debug=True)
